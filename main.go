@@ -12,5 +12,5 @@ func main() {
 		fmt.Println("No command provided")
 		return
 	}
-	fmt.Printf("Command: %s \nDescription: %s \n", userArg[1], userArg[2])
+	fmt.Printf("Command: %s ", userArg[1])
 }
