@@ -8,40 +8,48 @@ import (
 )
 
 func main() {
+	handler := slog.NewTextHandler(os.Stderr, &slog.HandlerOptions{
+		Level: slog.LevelDebug,
+	})
+	slog.SetDefault(slog.New(handler))
 	slog.Info("Start application")
+
 	userArg := os.Args
 	if len(userArg) < 2 {
-		fmt.Println("No command provided")
+		slog.Info("No command provided")
 		return
 	}
 	command := userArg[1]
+	slog.Debug("Command received", "command", command)
 
 	switch command {
 	case "add":
 		{
 			if len(userArg) < 3 {
-				fmt.Println("Error: task description is required")
+				slog.Info("Error: task description is required")
 				return
 			}
 			description := userArg[2]
 			if strings.TrimSpace(description) == "" {
-				fmt.Println("Error: task description cannot be empty")
+				slog.Info("Error: task description cannot be empty")
 				return
 			}
 			task := NewTask(description)
+			slog.Debug("Task created", "taskID", task.ID)
 			fmt.Printf("%+v\n", task)
 		}
 	case "update":
-		fmt.Println("Updating task ...")
+		slog.Info("Updating task ...")
 	case "delete":
-		fmt.Println("Deleting task ...")
+		slog.Info("Deleting task ...")
 	case "mark-in-progress":
-		fmt.Println("Marking task as in progress ...")
+		slog.Info("Marking task as in progress ...")
 	case "mark-done":
-		fmt.Println("Marking task as done ...")
+		slog.Info("Marking task as done ...")
 	case "list":
-		fmt.Println("Listing tasks ...")
+		slog.Info("Listing tasks ...")
 	default:
-		fmt.Printf("Unknown command: %s\n", command)
+		fmt.Fprintf(os.Stderr, "Unknown command: %s\n", command)
+		slog.Debug("Unknown command", "command", command)
 	}
 }
