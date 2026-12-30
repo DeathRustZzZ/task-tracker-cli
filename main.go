@@ -2,11 +2,13 @@ package main
 
 import (
 	"fmt"
+	"log/slog"
 	"os"
+	"strings"
 )
 
 func main() {
-	fmt.Println("Start application")
+	slog.Info("Start application")
 	userArg := os.Args
 	if len(userArg) < 2 {
 		fmt.Println("No command provided")
@@ -16,7 +18,19 @@ func main() {
 
 	switch command {
 	case "add":
-		fmt.Println("Adding task ...")
+		{
+			if len(userArg) < 3 {
+				fmt.Println("Error: task description is required")
+				return
+			}
+			description := userArg[2]
+			if strings.TrimSpace(description) == "" {
+				fmt.Println("Error: task description cannot be empty")
+				return
+			}
+			task := NewTask(description)
+			fmt.Printf("%+v\n", task)
+		}
 	case "update":
 		fmt.Println("Updating task ...")
 	case "delete":
@@ -30,6 +44,4 @@ func main() {
 	default:
 		fmt.Printf("Unknown command: %s\n", command)
 	}
-
-	fmt.Printf("Command: %s ", command)
 }
