@@ -1,4 +1,4 @@
-package main
+package storage
 
 import (
 	"encoding/json"
@@ -6,9 +6,12 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+
+	"github.com/DeathRustZzZ/task-tracker-cli/internal/task"
 )
 
-func loadTasks(path string) ([]Task, error) {
+// LoadTasks читает задачи из JSON. Если файла ещё нет, список пуст.
+func LoadTasks(path string) ([]task.Task, error) {
 	data, err := os.ReadFile(path)
 	if errors.Is(err, os.ErrNotExist) {
 		return nil, nil
@@ -17,14 +20,15 @@ func loadTasks(path string) ([]Task, error) {
 		return nil, fmt.Errorf("read %s: %w", path, err)
 	}
 
-	var tasks []Task
+	var tasks []task.Task
 	if err := json.Unmarshal(data, &tasks); err != nil {
 		return nil, fmt.Errorf("decode %s: %w", path, err)
 	}
 	return tasks, nil
 }
 
-func saveTasks(path string, tasks []Task) error {
+// SaveTasks записывает задачи во временный файл и заменяет им исходный.
+func SaveTasks(path string, tasks []task.Task) error {
 	file, err := os.CreateTemp(filepath.Dir(path), ".tasks-*.json")
 	if err != nil {
 		return fmt.Errorf("create temporary file for %s: %w", path, err)

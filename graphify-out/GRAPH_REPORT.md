@@ -1,7 +1,7 @@
 # Graph Report - task-tracker-cli  (2026-12-31)
 
 ## Corpus Check
-- 19 files · ~14,897 words
+- 19 files · ~14,925 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
@@ -10,7 +10,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `e96c164a`
+- Built from commit: `9fde288b`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -38,22 +38,22 @@
 4. `Task` - 7 edges
 5. `NewTask()` - 7 edges
 6. `run()` - 6 edges
-7. `saveTasks()` - 5 edges
+7. `SaveTasks()` - 5 edges
 8. `TestTaskStorageRoundTrip()` - 5 edges
 9. `graphify reference: query, path, explain` - 5 edges
-10. `loadTasks()` - 4 edges
+10. `LoadTasks()` - 4 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `TestTaskPersistence()` --calls--> `run()`  [INFERRED]
   main_test.go → main.go
-- `TestNewTask()` --calls--> `NewTask()`  [INFERRED]
-  task_test.go → task.go
-- `TestNewTaskUniqueIDs()` --calls--> `NewTask()`  [INFERRED]
-  task_test.go → task.go
-- `run()` --calls--> `loadTasks()`  [INFERRED]
-  main.go → storage.go
-- `run()` --calls--> `saveTasks()`  [INFERRED]
-  main.go → storage.go
+- `run()` --calls--> `LoadTasks()`  [INFERRED]
+  main.go → internal/storage/storage.go
+- `run()` --calls--> `SaveTasks()`  [INFERRED]
+  main.go → internal/storage/storage.go
+- `run()` --calls--> `NewTask()`  [INFERRED]
+  main.go → internal/task/task.go
+- `Project Knowledge Graph` --conceptually_related_to--> `Task Tracker CLI`  [INFERRED]
+  AGENTS.md → README.md
 
 ## Import Cycles
 - None detected.
@@ -98,7 +98,7 @@ Nodes (3): For --cluster-only, For --update (incremental re-extraction), graphif
 
 ### Community 10 - "NewTask"
 Cohesion: 0.21
-Nodes (13): go_pkg_fmt, main(), run(), loadTasks(), saveTasks(), T, TestSaveTasksReplaceFailure(), TestTaskStorageRoundTrip() (+5 more)
+Nodes (13): go_pkg_fmt, LoadTasks(), SaveTasks(), T, TestSaveTasksReplaceFailure(), TestTaskStorageRoundTrip(), NewTask(), main() (+5 more)
 
 ### Community 14 - "TestTaskPersistence"
 Cohesion: 0.67
@@ -118,7 +118,7 @@ _Questions this graph is uniquely positioned to answer:_
   _High betweenness centrality (0.043) - this node is a cross-community bridge._
 - **Why does `run()` connect `NewTask` to `TestTaskPersistence`?**
   _High betweenness centrality (0.027) - this node is a cross-community bridge._
-- **Are the 5 inferred relationships involving `NewTask()` (e.g. with `run()` and `TestSaveTasksReplaceFailure()`) actually correct?**
+- **Are the 5 inferred relationships involving `NewTask()` (e.g. with `TestSaveTasksReplaceFailure()` and `TestTaskStorageRoundTrip()`) actually correct?**
   _`NewTask()` has 5 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `github.com/DeathRustZzZ/task-tracker-cli`, `Usage`, `What graphify is for` to the rest of the system?**
   _48 weakly-connected nodes found - possible documentation gaps or missing edges._

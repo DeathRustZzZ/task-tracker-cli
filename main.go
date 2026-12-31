@@ -5,6 +5,9 @@ import (
 	"log/slog"
 	"os"
 	"strings"
+
+	"github.com/DeathRustZzZ/task-tracker-cli/internal/storage"
+	"github.com/DeathRustZzZ/task-tracker-cli/internal/task"
 )
 
 const taskFile = "tasks.json"
@@ -43,18 +46,18 @@ func run(args []string) int {
 			fmt.Fprintln(os.Stderr, "Task description cannot be empty.")
 			return 1
 		}
-		tasks, err := loadTasks(taskFile)
+		tasks, err := storage.LoadTasks(taskFile)
 		if err != nil {
 			fmt.Fprintln(os.Stderr, err)
 			return 1
 		}
-		task := NewTask(description)
-		if err := saveTasks(taskFile, append(tasks, task)); err != nil {
+		created := task.NewTask(description)
+		if err := storage.SaveTasks(taskFile, append(tasks, created)); err != nil {
 			fmt.Fprintln(os.Stderr, err)
 			return 1
 		}
-		slog.Debug("Task created", "taskID", task.ID)
-		fmt.Printf("%+v\n", task)
+		slog.Debug("Task created", "taskID", created.ID)
+		fmt.Printf("%+v\n", created)
 	// Остальные команды пока только сообщают о выбранном действии.
 	case "update":
 		slog.Info("Updating task ...")
@@ -66,7 +69,7 @@ func run(args []string) int {
 		slog.Info("Marking task as done ...")
 	case "list":
 		slog.Info("Listing tasks ...")
-		tasks, err := loadTasks(taskFile)
+		tasks, err := storage.LoadTasks(taskFile)
 		if err != nil {
 			fmt.Fprintln(os.Stderr, err)
 			return 1

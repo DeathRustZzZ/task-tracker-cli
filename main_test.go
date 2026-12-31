@@ -8,6 +8,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/DeathRustZzZ/task-tracker-cli/internal/task"
 )
 
 func TestCLI(t *testing.T) {
@@ -92,7 +94,7 @@ func TestTaskPersistence(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	var tasks []Task
+	var tasks []task.Task
 	if err := json.Unmarshal(data, &tasks); err != nil {
 		t.Fatal(err)
 	}

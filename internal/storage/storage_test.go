@@ -1,4 +1,4 @@
-package main
+package storage
 
 import (
 	"errors"
@@ -6,19 +6,21 @@ import (
 	"path/filepath"
 	"testing"
 	"time"
+
+	"github.com/DeathRustZzZ/task-tracker-cli/internal/task"
 )
 
 func TestTaskStorageRoundTrip(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "tasks.json")
-	want := NewTask("Купить хлеб")
-	want.Status = StatusInProgress
+	want := task.NewTask("Купить хлеб")
+	want.Status = task.StatusInProgress
 	want.CreatedAt = time.Date(2026, time.December, 31, 12, 0, 0, 123456789, time.UTC)
 	want.UpdatedAt = want.CreatedAt.Add(5 * time.Minute)
 
-	if err := saveTasks(path, []Task{want}); err != nil {
+	if err := SaveTasks(path, []task.Task{want}); err != nil {
 		t.Fatal(err)
 	}
-	tasks, err := loadTasks(path)
+	tasks, err := LoadTasks(path)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -45,10 +47,10 @@ func TestSaveTasksReplaceFailure(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	err := saveTasks(path, []Task{NewTask("Купить хлеб")})
+	err := SaveTasks(path, []task.Task{task.NewTask("Купить хлеб")})
 	var renameErr *os.LinkError
 	if !errors.As(err, &renameErr) || renameErr.Op != "rename" || renameErr.New != path {
-		t.Fatalf("saveTasks error = %v, want rename error for %s", err, path)
+		t.Fatalf("SaveTasks error = %v, want rename error for %s", err, path)
 	}
 	data, err := os.ReadFile(marker)
 	if err != nil || string(data) != "keep" {
