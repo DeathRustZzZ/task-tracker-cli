@@ -1,23 +1,23 @@
 # Graph Report - task-tracker-cli  (2026-12-31)
 
 ## Corpus Check
-- 17 files · ~14,200 words
+- 19 files · ~14,897 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 89 nodes · 81 edges · 15 communities (10 shown, 5 thin omitted)
-- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 4 edges (avg confidence: 0.84)
+- 97 nodes · 100 edges · 15 communities (11 shown, 4 thin omitted)
+- Extraction: 88% EXTRACTED · 12% INFERRED · 0% AMBIGUOUS · INFERRED: 12 edges (avg confidence: 0.81)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `4e210c5c`
+- Built from commit: `e96c164a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - Project Knowledge Graph
 - /graphify
-- NewTask
+- TestNewTask
 - github.com/DeathRustZzZ/task-tracker-cli
 - What You Must Do When Invoked
 - graphify reference: extra exports and benchmark
@@ -25,38 +25,40 @@
 - graphify reference: commit hook and native CLAUDE.md integration
 - graphify reference: add a URL and watch a folder
 - graphify reference: incremental update and cluster-only
-- main.go
+- NewTask
 - graphify reference: GitHub clone and cross-repo merge
 - graphify reference: transcribe video and audio
 - extraction-spec.md
-- TestCLI
+- TestTaskPersistence
 
 ## God Nodes (most connected - your core abstractions)
 1. `What You Must Do When Invoked` - 12 edges
 2. `/graphify` - 11 edges
 3. `graphify reference: extra exports and benchmark` - 8 edges
-4. `Task` - 5 edges
-5. `NewTask()` - 5 edges
-6. `graphify reference: query, path, explain` - 5 edges
-7. `Step 3 - Extract entities and relationships` - 4 edges
-8. `graphify reference: commit hook and native CLAUDE.md integration` - 4 edges
-9. `Task Tracker CLI` - 4 edges
-10. `Project Knowledge Graph` - 4 edges
+4. `Task` - 7 edges
+5. `NewTask()` - 7 edges
+6. `run()` - 6 edges
+7. `saveTasks()` - 5 edges
+8. `TestTaskStorageRoundTrip()` - 5 edges
+9. `graphify reference: query, path, explain` - 5 edges
+10. `loadTasks()` - 4 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `run()` --calls--> `NewTask()`  [INFERRED]
-  main.go → task.go
+- `TestTaskPersistence()` --calls--> `run()`  [INFERRED]
+  main_test.go → main.go
 - `TestNewTask()` --calls--> `NewTask()`  [INFERRED]
   task_test.go → task.go
 - `TestNewTaskUniqueIDs()` --calls--> `NewTask()`  [INFERRED]
   task_test.go → task.go
-- `Project Knowledge Graph` --conceptually_related_to--> `Task Tracker CLI`  [INFERRED]
-  AGENTS.md → README.md
+- `run()` --calls--> `loadTasks()`  [INFERRED]
+  main.go → storage.go
+- `run()` --calls--> `saveTasks()`  [INFERRED]
+  main.go → storage.go
 
 ## Import Cycles
 - None detected.
 
-## Communities (15 total, 5 thin omitted)
+## Communities (15 total, 4 thin omitted)
 
 ### Community 0 - "Project Knowledge Graph"
 Cohesion: 0.22
@@ -66,9 +68,9 @@ Nodes (9): Graphify, Graphify Incremental Update, Project Knowledge Graph, Struc
 Cohesion: 0.18
 Nodes (10): For /graphify add and --watch, For /graphify query, For the commit hook and native CLAUDE.md integration, For --update and --cluster-only, /graphify, Graphify Cloud (hosted), Honesty Rules, Interpreter guard for subcommands (+2 more)
 
-### Community 2 - "NewTask"
-Cohesion: 0.29
-Nodes (8): NewTask(), T, TestNewTask(), TestNewTaskUniqueIDs(), Status, Task, Time, UUID
+### Community 2 - "TestNewTask"
+Cohesion: 0.67
+Nodes (3): T, TestNewTask(), TestNewTaskUniqueIDs()
 
 ### Community 4 - "What You Must Do When Invoked"
 Cohesion: 0.13
@@ -94,24 +96,30 @@ Nodes (3): For /graphify add, For --watch, graphify reference: add a URL and wat
 Cohesion: 0.50
 Nodes (3): For --cluster-only, For --update (incremental re-extraction), graphify reference: incremental update and cluster-only
 
-### Community 10 - "main.go"
+### Community 10 - "NewTask"
+Cohesion: 0.21
+Nodes (13): go_pkg_fmt, main(), run(), loadTasks(), saveTasks(), T, TestSaveTasksReplaceFailure(), TestTaskStorageRoundTrip() (+5 more)
+
+### Community 14 - "TestTaskPersistence"
 Cohesion: 0.67
-Nodes (3): go_pkg_fmt, main(), run()
+Nodes (3): T, TestCLI(), TestTaskPersistence()
 
 ## Knowledge Gaps
 - **48 isolated node(s):** `github.com/DeathRustZzZ/task-tracker-cli`, `Usage`, `What graphify is for`, `Step 0 - GitHub repos and multi-path merge (only if a URL or several paths)`, `Step 1 - Ensure graphify is installed` (+43 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **5 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **4 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `What You Must Do When Invoked` connect `What You Must Do When Invoked` to `/graphify`?**
-  _High betweenness centrality (0.062) - this node is a cross-community bridge._
+  _High betweenness centrality (0.052) - this node is a cross-community bridge._
 - **Why does `/graphify` connect `/graphify` to `What You Must Do When Invoked`?**
-  _High betweenness centrality (0.051) - this node is a cross-community bridge._
-- **Are the 3 inferred relationships involving `NewTask()` (e.g. with `run()` and `TestNewTask()`) actually correct?**
-  _`NewTask()` has 3 INFERRED edges - model-reasoned connections that need verification._
+  _High betweenness centrality (0.043) - this node is a cross-community bridge._
+- **Why does `run()` connect `NewTask` to `TestTaskPersistence`?**
+  _High betweenness centrality (0.027) - this node is a cross-community bridge._
+- **Are the 5 inferred relationships involving `NewTask()` (e.g. with `run()` and `TestSaveTasksReplaceFailure()`) actually correct?**
+  _`NewTask()` has 5 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `github.com/DeathRustZzZ/task-tracker-cli`, `Usage`, `What graphify is for` to the rest of the system?**
   _48 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `What You Must Do When Invoked` be split into smaller, more focused modules?**

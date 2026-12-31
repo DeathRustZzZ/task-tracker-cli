@@ -7,6 +7,8 @@ import (
 	"strings"
 )
 
+const taskFile = "tasks.json"
+
 func main() {
 	os.Exit(run(os.Args[1:]))
 }
@@ -41,7 +43,16 @@ func run(args []string) int {
 			fmt.Fprintln(os.Stderr, "Task description cannot be empty.")
 			return 1
 		}
+		tasks, err := loadTasks(taskFile)
+		if err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			return 1
+		}
 		task := NewTask(description)
+		if err := saveTasks(taskFile, append(tasks, task)); err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			return 1
+		}
 		slog.Debug("Task created", "taskID", task.ID)
 		fmt.Printf("%+v\n", task)
 	// Остальные команды пока только сообщают о выбранном действии.
@@ -55,6 +66,14 @@ func run(args []string) int {
 		slog.Info("Marking task as done ...")
 	case "list":
 		slog.Info("Listing tasks ...")
+		tasks, err := loadTasks(taskFile)
+		if err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			return 1
+		}
+		for _, task := range tasks {
+			fmt.Printf("%+v\n", task)
+		}
 	default:
 		// Сообщение пользователю видно при любом уровне логирования.
 		fmt.Fprintf(os.Stderr, "Unknown command: %q. Available commands: add, update, delete, mark-in-progress, mark-done, list.\n", command)

@@ -2,6 +2,8 @@ package main
 
 import (
 	"bytes"
+	"encoding/json"
+	"os"
 	"os/exec"
 	"path/filepath"
 	"strings"
@@ -60,5 +62,66 @@ func TestCLI(t *testing.T) {
 				t.Errorf("stderr = %q, want %q", stderr.String(), tt.wantStderr)
 			}
 		})
+	}
+}
+
+func TestTaskPersistence(t *testing.T) {
+	dir := t.TempDir()
+	binary := filepath.Join(dir, "task-cli")
+	if output, err := exec.Command("go", "build", "-o", binary, ".").CombinedOutput(); err != nil {
+		t.Fatalf("build CLI: %v\n%s", err, output)
+	}
+
+	run := func(args ...string) (string, string, error) {
+		cmd := exec.Command(binary, args...)
+		cmd.Dir = dir
+		var stdout, stderr bytes.Buffer
+		cmd.Stdout, cmd.Stderr = &stdout, &stderr
+		err := cmd.Run()
+		return stdout.String(), stderr.String(), err
+	}
+
+	for _, description := range []string{"Купить хлеб", "Позвонить домой"} {
+		if _, stderr, err := run("add", description); err != nil {
+			t.Fatalf("add %q: %v\n%s", description, err, stderr)
+		}
+	}
+
+	path := filepath.Join(dir, "tasks.json")
+	data, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var tasks []Task
+	if err := json.Unmarshal(data, &tasks); err != nil {
+		t.Fatal(err)
+	}
+	if len(tasks) != 2 || tasks[0].Description != "Купить хлеб" || tasks[1].Description != "Позвонить домой" {
+		t.Fatalf("unexpected saved tasks: %+v", tasks)
+	}
+
+	stdout, stderr, err := run("list")
+	if err != nil {
+		t.Fatalf("list: %v\n%s", err, stderr)
+	}
+	for _, task := range tasks {
+		if !strings.Contains(stdout, task.ID.String()+" Description:"+task.Description) {
+			t.Errorf("list output %q is missing task %+v", stdout, task)
+		}
+	}
+
+	corrupted := []byte("{")
+	if err := os.WriteFile(path, corrupted, 0600); err != nil {
+		t.Fatal(err)
+	}
+	for _, args := range [][]string{{"add", "Новая задача"}, {"list"}} {
+		stdout, stderr, err := run(args...)
+		if _, ok := err.(*exec.ExitError); !ok || stdout != "" || !strings.Contains(stderr, "decode tasks.json") {
+			t.Errorf("%v with malformed JSON: stdout=%q stderr=%q err=%v", args, stdout, stderr, err)
+		}
+	}
+	data, err = os.ReadFile(path)
+	if err != nil || !bytes.Equal(data, corrupted) {
+		t.Fatalf("malformed file changed: data=%q err=%v", data, err)
 	}
 }
