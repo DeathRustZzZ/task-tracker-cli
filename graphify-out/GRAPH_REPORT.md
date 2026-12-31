@@ -1,16 +1,16 @@
 # Graph Report - task-tracker-cli  (2026-12-31)
 
 ## Corpus Check
-- 16 files · ~13,951 words
+- 17 files · ~14,200 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 85 nodes · 77 edges · 14 communities (10 shown, 4 thin omitted)
+- 89 nodes · 81 edges · 15 communities (10 shown, 5 thin omitted)
 - Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 4 edges (avg confidence: 0.84)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `e94d738a`
+- Built from commit: `4e210c5c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -25,10 +25,11 @@
 - graphify reference: commit hook and native CLAUDE.md integration
 - graphify reference: add a URL and watch a folder
 - graphify reference: incremental update and cluster-only
-- Step 3 - Extract entities and relationships
+- main.go
 - graphify reference: GitHub clone and cross-repo merge
 - graphify reference: transcribe video and audio
 - extraction-spec.md
+- TestCLI
 
 ## God Nodes (most connected - your core abstractions)
 1. `What You Must Do When Invoked` - 12 edges
@@ -43,7 +44,7 @@
 10. `Project Knowledge Graph` - 4 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `main()` --calls--> `NewTask()`  [INFERRED]
+- `run()` --calls--> `NewTask()`  [INFERRED]
   main.go → task.go
 - `TestNewTask()` --calls--> `NewTask()`  [INFERRED]
   task_test.go → task.go
@@ -55,7 +56,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (14 total, 4 thin omitted)
+## Communities (15 total, 5 thin omitted)
 
 ### Community 0 - "Project Knowledge Graph"
 Cohesion: 0.22
@@ -66,12 +67,12 @@ Cohesion: 0.18
 Nodes (10): For /graphify add and --watch, For /graphify query, For the commit hook and native CLAUDE.md integration, For --update and --cluster-only, /graphify, Graphify Cloud (hosted), Honesty Rules, Interpreter guard for subcommands (+2 more)
 
 ### Community 2 - "NewTask"
-Cohesion: 0.21
-Nodes (10): go_pkg_fmt, main(), T, NewTask(), TestNewTask(), TestNewTaskUniqueIDs(), Status, Task (+2 more)
+Cohesion: 0.29
+Nodes (8): NewTask(), T, TestNewTask(), TestNewTaskUniqueIDs(), Status, Task, Time, UUID
 
 ### Community 4 - "What You Must Do When Invoked"
-Cohesion: 0.18
-Nodes (11): Step 0 - GitHub repos and multi-path merge (only if a URL or several paths), Step 1 - Ensure graphify is installed, Step 2.5 - Video and audio (only if video files detected), Step 2 - Detect files, Step 4.5 - Graph health check (read-only integrity gate), Step 4 - Build graph, cluster, analyze, generate outputs, Step 5 - Label communities, Step 6 - Generate Obsidian vault (opt-in) + HTML (+3 more)
+Cohesion: 0.13
+Nodes (15): Part A - Structural extraction for code files, Part B - Semantic extraction (parallel subagents), Part C - Merge AST + semantic into final extraction, Step 0 - GitHub repos and multi-path merge (only if a URL or several paths), Step 1 - Ensure graphify is installed, Step 2.5 - Video and audio (only if video files detected), Step 2 - Detect files, Step 3 - Extract entities and relationships (+7 more)
 
 ### Community 5 - "graphify reference: extra exports and benchmark"
 Cohesion: 0.22
@@ -93,25 +94,25 @@ Nodes (3): For /graphify add, For --watch, graphify reference: add a URL and wat
 Cohesion: 0.50
 Nodes (3): For --cluster-only, For --update (incremental re-extraction), graphify reference: incremental update and cluster-only
 
-### Community 10 - "Step 3 - Extract entities and relationships"
-Cohesion: 0.50
-Nodes (4): Part A - Structural extraction for code files, Part B - Semantic extraction (parallel subagents), Part C - Merge AST + semantic into final extraction, Step 3 - Extract entities and relationships
+### Community 10 - "main.go"
+Cohesion: 0.67
+Nodes (3): go_pkg_fmt, main(), run()
 
 ## Knowledge Gaps
 - **48 isolated node(s):** `github.com/DeathRustZzZ/task-tracker-cli`, `Usage`, `What graphify is for`, `Step 0 - GitHub repos and multi-path merge (only if a URL or several paths)`, `Step 1 - Ensure graphify is installed` (+43 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **4 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **5 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `What You Must Do When Invoked` connect `What You Must Do When Invoked` to `/graphify`, `Step 3 - Extract entities and relationships`?**
-  _High betweenness centrality (0.069) - this node is a cross-community bridge._
+- **Why does `What You Must Do When Invoked` connect `What You Must Do When Invoked` to `/graphify`?**
+  _High betweenness centrality (0.062) - this node is a cross-community bridge._
 - **Why does `/graphify` connect `/graphify` to `What You Must Do When Invoked`?**
-  _High betweenness centrality (0.056) - this node is a cross-community bridge._
-- **Why does `Step 3 - Extract entities and relationships` connect `Step 3 - Extract entities and relationships` to `What You Must Do When Invoked`?**
-  _High betweenness centrality (0.020) - this node is a cross-community bridge._
-- **Are the 3 inferred relationships involving `NewTask()` (e.g. with `main()` and `TestNewTask()`) actually correct?**
+  _High betweenness centrality (0.051) - this node is a cross-community bridge._
+- **Are the 3 inferred relationships involving `NewTask()` (e.g. with `run()` and `TestNewTask()`) actually correct?**
   _`NewTask()` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `github.com/DeathRustZzZ/task-tracker-cli`, `Usage`, `What graphify is for` to the rest of the system?**
   _48 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `What You Must Do When Invoked` be split into smaller, more focused modules?**
+  _Cohesion score 0.13333333333333333 - nodes in this community are weakly interconnected._

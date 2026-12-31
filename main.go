@@ -8,6 +8,10 @@ import (
 )
 
 func main() {
+	os.Exit(run(os.Args[1:]))
+}
+
+func run(args []string) int {
 	// Пишем диагностику в stderr, чтобы stdout можно было перенаправить отдельно.
 	handler := slog.NewTextHandler(os.Stderr, &slog.HandlerOptions{
 		Level: slog.LevelDebug,
@@ -15,34 +19,31 @@ func main() {
 	slog.SetDefault(slog.New(handler))
 	slog.Info("Start application")
 
-	// os.Args[0] содержит имя программы, за ним идут команда и её аргументы.
-	userArg := os.Args
-	if len(userArg) < 2 {
-		slog.Info("No command provided")
-		return
+	if len(args) == 0 {
+		fmt.Fprintln(os.Stderr, "No command provided. Usage: task-cli <command> [arguments]")
+		return 1
 	}
-	command := userArg[1]
+	command := args[0]
 	slog.Debug("Command received", "command", command)
 
 	switch command {
 	case "add":
-		{
-			// Проверяем длину до чтения os.Args[2], чтобы избежать паники при вызове add без описания.
-			if len(userArg) < 3 {
-				slog.Info("Error: task description is required")
-				return
-			}
-			description := userArg[2]
-			// TrimSpace нужен для проверки пустого ввода. В задачу передаём исходный текст.
-			if strings.TrimSpace(description) == "" {
-				slog.Info("Error: task description cannot be empty")
-				return
-			}
-			// Создаём задачу в памяти и выводим её в stdout.
-			task := NewTask(description)
-			slog.Debug("Task created", "taskID", task.ID)
-			fmt.Printf("%+v\n", task)
+		if len(args) == 1 {
+			fmt.Fprintln(os.Stderr, "A task description is required. Usage: task-cli add \"description\"")
+			return 1
 		}
+		if len(args) != 2 {
+			fmt.Fprintln(os.Stderr, "add expects exactly one description argument. Quote descriptions with spaces.")
+			return 1
+		}
+		description := args[1]
+		if strings.TrimSpace(description) == "" {
+			fmt.Fprintln(os.Stderr, "Task description cannot be empty.")
+			return 1
+		}
+		task := NewTask(description)
+		slog.Debug("Task created", "taskID", task.ID)
+		fmt.Printf("%+v\n", task)
 	// Остальные команды пока только сообщают о выбранном действии.
 	case "update":
 		slog.Info("Updating task ...")
@@ -56,7 +57,8 @@ func main() {
 		slog.Info("Listing tasks ...")
 	default:
 		// Сообщение пользователю видно при любом уровне логирования.
-		fmt.Fprintf(os.Stderr, "Unknown command: %s\n", command)
-		slog.Debug("Unknown command", "command", command)
+		fmt.Fprintf(os.Stderr, "Unknown command: %q. Available commands: add, update, delete, mark-in-progress, mark-done, list.\n", command)
+		return 1
 	}
+	return 0
 }

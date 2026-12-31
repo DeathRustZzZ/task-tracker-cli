@@ -23,8 +23,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "main",
-      "community": 2,
-      "community_name": "NewTask",
+      "community": 10,
+      "community_name": "main.go",
       "norm_label": "main.go"
     },
     {
@@ -34,9 +34,53 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "main_main",
-      "community": 2,
-      "community_name": "NewTask",
+      "community": 10,
+      "community_name": "main.go",
       "norm_label": "main()"
+    },
+    {
+      "label": "run()",
+      "file_type": "code",
+      "source_file": "main.go",
+      "source_location": "L14",
+      "_origin": "ast",
+      "id": "main_run",
+      "community": 10,
+      "community_name": "main.go",
+      "norm_label": "run()"
+    },
+    {
+      "label": "main_test.go",
+      "file_type": "code",
+      "source_file": "main_test.go",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "main_test",
+      "community": 14,
+      "community_name": "TestCLI",
+      "norm_label": "main_test.go"
+    },
+    {
+      "label": "TestCLI()",
+      "file_type": "code",
+      "source_file": "main_test.go",
+      "source_location": "L11",
+      "_origin": "ast",
+      "id": "main_test_testcli",
+      "community": 14,
+      "community_name": "TestCLI",
+      "norm_label": "testcli()"
+    },
+    {
+      "label": "T",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast",
+      "id": "main_test_go_t",
+      "community": 14,
+      "community_name": "TestCLI",
+      "norm_label": "t"
     },
     {
       "label": "task.go",
@@ -132,7 +176,7 @@
       "source_file": "",
       "source_location": "",
       "_origin": "ast",
-      "id": "t",
+      "id": "task_test_go_t",
       "community": 2,
       "community_name": "NewTask",
       "norm_label": "t"
@@ -254,8 +298,8 @@
       "source_location": "L165",
       "_origin": "ast",
       "id": "codex_skills_graphify_skill_step_3_extract_entities_and_relationships",
-      "community": 10,
-      "community_name": "Step 3 - Extract entities and relationships",
+      "community": 4,
+      "community_name": "What You Must Do When Invoked",
       "norm_label": "step 3 - extract entities and relationships"
     },
     {
@@ -265,8 +309,8 @@
       "source_location": "L184",
       "_origin": "ast",
       "id": "codex_skills_graphify_skill_part_a_structural_extraction_for_code_files",
-      "community": 10,
-      "community_name": "Step 3 - Extract entities and relationships",
+      "community": 4,
+      "community_name": "What You Must Do When Invoked",
       "norm_label": "part a - structural extraction for code files"
     },
     {
@@ -276,8 +320,8 @@
       "source_location": "L214",
       "_origin": "ast",
       "id": "codex_skills_graphify_skill_part_b_semantic_extraction_parallel_subagents",
-      "community": 10,
-      "community_name": "Step 3 - Extract entities and relationships",
+      "community": 4,
+      "community_name": "What You Must Do When Invoked",
       "norm_label": "part b - semantic extraction (parallel subagents)"
     },
     {
@@ -287,8 +331,8 @@
       "source_location": "L434",
       "_origin": "ast",
       "id": "codex_skills_graphify_skill_part_c_merge_ast_semantic_into_final_extraction",
-      "community": 10,
-      "community_name": "Step 3 - Extract entities and relationships",
+      "community": 4,
+      "community_name": "What You Must Do When Invoked",
       "norm_label": "part c - merge ast + semantic into final extraction"
     },
     {
@@ -969,8 +1013,8 @@
     },
     {
       "label": "go_pkg_fmt",
-      "community": 2,
-      "community_name": "NewTask",
+      "community": 10,
+      "community_name": "main.go",
       "external": true,
       "file_type": "concept",
       "norm_label": "go_pkg_fmt",
@@ -1005,16 +1049,62 @@
       "confidence_score": 1.0
     },
     {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "main.go",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "main",
+      "target": "main_run",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "main.go",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "main_main",
+      "target": "main_run",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "calls",
       "context": "call",
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "main.go",
-      "source_location": "L42",
+      "source_location": "L44",
       "weight": 1.0,
       "_origin": "ast",
-      "source": "main_main",
+      "source": "main_run",
       "target": "task_newtask"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "main_test.go",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "main_test",
+      "target": "main_test_testcli",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "main_test.go",
+      "source_location": "L11",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast",
+      "source": "main_test_testcli",
+      "target": "main_test_go_t",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
@@ -1152,7 +1242,7 @@
       "context": "parameter_type",
       "_origin": "ast",
       "source": "task_test_testnewtask",
-      "target": "t",
+      "target": "task_test_go_t",
       "confidence_score": 1.0
     },
     {
@@ -1164,7 +1254,7 @@
       "context": "parameter_type",
       "_origin": "ast",
       "source": "task_test_testnewtaskuniqueids",
-      "target": "t",
+      "target": "task_test_go_t",
       "confidence_score": 1.0
     },
     {
@@ -1840,5 +1930,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "e94d738a01e1570f5486c3fac9e21ebdd7281f22"
+  "built_at_commit": "4e210c5ce8dbd37183fdc3e9cee01fa397170b49"
 }
