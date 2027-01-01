@@ -1,6 +1,8 @@
 package task
 
 import (
+	"errors"
+	"strings"
 	"time"
 
 	"github.com/google/uuid"
@@ -36,4 +38,28 @@ func NewTask(description string) Task {
 		CreatedAt:   now,
 		UpdatedAt:   now,
 	}
+}
+
+// FindTaskIndex возвращает индекс задачи с единственным совпадением по префиксу UUID.
+func FindTaskIndex(tasks []Task, prefix string) (int, error) {
+	prefix = strings.ToLower(strings.TrimSpace(prefix))
+	if prefix == "" {
+		return -1, errors.New("task ID is required")
+	}
+
+	index := -1
+	for i, task := range tasks {
+		if !strings.HasPrefix(task.ID.String(), prefix) {
+			continue
+		}
+		if index != -1 {
+			return -1, errors.New("ambiguous task ID")
+		}
+		index = i
+	}
+
+	if index == -1 {
+		return -1, errors.New("task not found")
+	}
+	return index, nil
 }

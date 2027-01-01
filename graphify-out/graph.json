@@ -24,7 +24,7 @@
       "_origin": "ast",
       "id": "internal_storage_storage",
       "community": 10,
-      "community_name": "NewTask",
+      "community_name": "run",
       "norm_label": "storage.go"
     },
     {
@@ -35,7 +35,7 @@
       "_origin": "ast",
       "id": "internal_storage_storage_loadtasks",
       "community": 10,
-      "community_name": "NewTask",
+      "community_name": "run",
       "norm_label": "loadtasks()"
     },
     {
@@ -46,7 +46,7 @@
       "_origin": "ast",
       "id": "internal_storage_storage_savetasks",
       "community": 10,
-      "community_name": "NewTask",
+      "community_name": "run",
       "norm_label": "savetasks()"
     },
     {
@@ -57,7 +57,7 @@
       "_origin": "ast",
       "id": "internal_storage_storage_test",
       "community": 10,
-      "community_name": "NewTask",
+      "community_name": "run",
       "norm_label": "storage_test.go"
     },
     {
@@ -68,7 +68,7 @@
       "_origin": "ast",
       "id": "internal_storage_storage_test_testtaskstorageroundtrip",
       "community": 10,
-      "community_name": "NewTask",
+      "community_name": "run",
       "norm_label": "testtaskstorageroundtrip()"
     },
     {
@@ -79,7 +79,7 @@
       "_origin": "ast",
       "id": "internal_storage_storage_test_go_t",
       "community": 10,
-      "community_name": "NewTask",
+      "community_name": "run",
       "norm_label": "t"
     },
     {
@@ -90,7 +90,7 @@
       "_origin": "ast",
       "id": "internal_storage_storage_test_testsavetasksreplacefailure",
       "community": 10,
-      "community_name": "NewTask",
+      "community_name": "run",
       "norm_label": "testsavetasksreplacefailure()"
     },
     {
@@ -100,30 +100,30 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "internal_task_task",
-      "community": 10,
-      "community_name": "NewTask",
+      "community": 2,
+      "community_name": "Task",
       "norm_label": "task.go"
     },
     {
       "label": "Status",
       "file_type": "code",
       "source_file": "internal/task/task.go",
-      "source_location": "L10",
+      "source_location": "L12",
       "_origin": "ast",
       "id": "task_status",
-      "community": 10,
-      "community_name": "NewTask",
+      "community": 2,
+      "community_name": "Task",
       "norm_label": "status"
     },
     {
       "label": "Task",
       "file_type": "code",
       "source_file": "internal/task/task.go",
-      "source_location": "L20",
+      "source_location": "L22",
       "_origin": "ast",
       "id": "task_task",
-      "community": 10,
-      "community_name": "NewTask",
+      "community": 2,
+      "community_name": "Task",
       "norm_label": "task"
     },
     {
@@ -133,8 +133,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "uuid",
-      "community": 10,
-      "community_name": "NewTask",
+      "community": 2,
+      "community_name": "Task",
       "norm_label": "uuid"
     },
     {
@@ -144,20 +144,31 @@
       "source_location": "",
       "_origin": "ast",
       "id": "time",
-      "community": 10,
-      "community_name": "NewTask",
+      "community": 2,
+      "community_name": "Task",
       "norm_label": "time"
     },
     {
       "label": "NewTask()",
       "file_type": "code",
       "source_file": "internal/task/task.go",
-      "source_location": "L29",
+      "source_location": "L31",
       "_origin": "ast",
       "id": "internal_task_task_newtask",
-      "community": 10,
-      "community_name": "NewTask",
+      "community": 2,
+      "community_name": "Task",
       "norm_label": "newtask()"
+    },
+    {
+      "label": "FindTaskIndex()",
+      "file_type": "code",
+      "source_file": "internal/task/task.go",
+      "source_location": "L44",
+      "_origin": "ast",
+      "id": "internal_task_task_findtaskindex",
+      "community": 2,
+      "community_name": "Task",
+      "norm_label": "findtaskindex()"
     },
     {
       "label": "task_test.go",
@@ -167,7 +178,7 @@
       "_origin": "ast",
       "id": "internal_task_task_test",
       "community": 2,
-      "community_name": "TestNewTask",
+      "community_name": "Task",
       "norm_label": "task_test.go"
     },
     {
@@ -178,7 +189,7 @@
       "_origin": "ast",
       "id": "internal_task_task_test_testnewtask",
       "community": 2,
-      "community_name": "TestNewTask",
+      "community_name": "Task",
       "norm_label": "testnewtask()"
     },
     {
@@ -189,7 +200,7 @@
       "_origin": "ast",
       "id": "internal_task_task_test_go_t",
       "community": 2,
-      "community_name": "TestNewTask",
+      "community_name": "Task",
       "norm_label": "t"
     },
     {
@@ -200,8 +211,19 @@
       "_origin": "ast",
       "id": "internal_task_task_test_testnewtaskuniqueids",
       "community": 2,
-      "community_name": "TestNewTask",
+      "community_name": "Task",
       "norm_label": "testnewtaskuniqueids()"
+    },
+    {
+      "label": "TestFindTaskIndex()",
+      "file_type": "code",
+      "source_file": "internal/task/task_test.go",
+      "source_location": "L50",
+      "_origin": "ast",
+      "id": "internal_task_task_test_testfindtaskindex",
+      "community": 2,
+      "community_name": "Task",
+      "norm_label": "testfindtaskindex()"
     },
     {
       "label": "main.go",
@@ -211,7 +233,7 @@
       "_origin": "ast",
       "id": "main",
       "community": 10,
-      "community_name": "NewTask",
+      "community_name": "run",
       "norm_label": "main.go"
     },
     {
@@ -222,7 +244,7 @@
       "_origin": "ast",
       "id": "main_main",
       "community": 10,
-      "community_name": "NewTask",
+      "community_name": "run",
       "norm_label": "main()"
     },
     {
@@ -233,7 +255,7 @@
       "_origin": "ast",
       "id": "main_run",
       "community": 10,
-      "community_name": "NewTask",
+      "community_name": "run",
       "norm_label": "run()"
     },
     {
@@ -1102,7 +1124,7 @@
     {
       "label": "go_pkg_fmt",
       "community": 10,
-      "community_name": "NewTask",
+      "community_name": "run",
       "external": true,
       "file_type": "concept",
       "norm_label": "go_pkg_fmt",
@@ -1305,7 +1327,18 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "internal/task/task.go",
-      "source_location": "L29",
+      "source_location": "L44",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "internal_task_task",
+      "target": "internal_task_task_findtaskindex",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "internal/task/task.go",
+      "source_location": "L31",
       "weight": 1.0,
       "_origin": "ast",
       "source": "internal_task_task",
@@ -1316,7 +1349,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "internal/task/task.go",
-      "source_location": "L10",
+      "source_location": "L12",
       "weight": 1.0,
       "_origin": "ast",
       "source": "internal_task_task",
@@ -1327,34 +1360,10 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "internal/task/task.go",
-      "source_location": "L20",
+      "source_location": "L22",
       "weight": 1.0,
       "_origin": "ast",
       "source": "internal_task_task",
-      "target": "task_task",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "source_file": "internal/task/task.go",
-      "source_location": "L23",
-      "weight": 1.0,
-      "context": "field",
-      "_origin": "ast",
-      "source": "task_task",
-      "target": "task_status",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "source_file": "internal/task/task.go",
-      "source_location": "L29",
-      "weight": 1.0,
-      "context": "return_type",
-      "_origin": "ast",
-      "source": "internal_task_task_newtask",
       "target": "task_task",
       "confidence_score": 1.0
     },
@@ -1367,6 +1376,42 @@
       "context": "field",
       "_origin": "ast",
       "source": "task_task",
+      "target": "task_status",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "internal/task/task.go",
+      "source_location": "L44",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast",
+      "source": "internal_task_task_findtaskindex",
+      "target": "task_task",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "internal/task/task.go",
+      "source_location": "L31",
+      "weight": 1.0,
+      "context": "return_type",
+      "_origin": "ast",
+      "source": "internal_task_task_newtask",
+      "target": "task_task",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "internal/task/task.go",
+      "source_location": "L27",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast",
+      "source": "task_task",
       "target": "time",
       "confidence_score": 1.0
     },
@@ -1374,7 +1419,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "internal/task/task.go",
-      "source_location": "L21",
+      "source_location": "L23",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -1419,6 +1464,29 @@
       "target": "internal_task_task_newtask"
     },
     {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "internal/task/task_test.go",
+      "source_location": "L79",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "internal_task_task_test_testfindtaskindex",
+      "target": "internal_task_task_findtaskindex"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "internal/task/task_test.go",
+      "source_location": "L50",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "internal_task_task_test",
+      "target": "internal_task_task_test_testfindtaskindex",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "internal/task/task_test.go",
@@ -1449,6 +1517,18 @@
       "context": "parameter_type",
       "_origin": "ast",
       "source": "internal_task_task_test_testnewtask",
+      "target": "internal_task_task_test_go_t",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "internal/task/task_test.go",
+      "source_location": "L50",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast",
+      "source": "internal_task_task_test_testfindtaskindex",
       "target": "internal_task_task_test_go_t",
       "confidence_score": 1.0
     },
@@ -2241,5 +2321,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "9fde288beb6014db49d9530efd7a3696d53df725"
+  "built_at_commit": "809c664ff23d96ba0c4835da068c391f3b3cd779"
 }
