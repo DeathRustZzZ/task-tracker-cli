@@ -94,3 +94,34 @@ func TestFindTaskIndex(t *testing.T) {
 		})
 	}
 }
+
+func TestFindTaskID(t *testing.T) {
+	firstID := uuid.MustParse("73c24593-041f-47f3-9f12-6671501bf539")
+	secondID := uuid.MustParse("73c24598-12ab-4c12-8f12-6671501bf111")
+	tasks := []Task{{ID: firstID}, {ID: secondID}}
+
+	tests := []struct {
+		name    string
+		prefix  string
+		wantID  uuid.UUID
+		wantErr error
+	}{
+		{"full UUID", firstID.String(), firstID, nil},
+		{"unique prefix", " \t73C24598\n", secondID, nil},
+		{"unknown prefix", "abc123", uuid.Nil, ErrTaskNotFound},
+		{"ambiguous prefix", "73c245", uuid.Nil, ErrAmbiguousTaskID},
+		{"empty prefix", "", uuid.Nil, ErrTaskIDRequired},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			id, err := FindTaskID(tasks, tt.prefix)
+			if id != tt.wantID {
+				t.Errorf("ID = %s, want %s", id, tt.wantID)
+			}
+			if err != tt.wantErr {
+				t.Errorf("error = %v, want %v", err, tt.wantErr)
+			}
+		})
+	}
+}

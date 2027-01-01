@@ -11,6 +11,12 @@ import (
 // Status обозначает этап выполнения задачи. В JSON статус записывается строкой.
 type Status string
 
+var (
+	ErrTaskNotFound    = errors.New("task not found")
+	ErrAmbiguousTaskID = errors.New("ambiguous task ID")
+	ErrTaskIDRequired  = errors.New("task ID is required")
+)
+
 // Допустимые статусы задачи в порядке её выполнения.
 const (
 	StatusTodo       Status = "todo"
@@ -44,22 +50,31 @@ func NewTask(description string) Task {
 func FindTaskIndex(tasks []Task, prefix string) (int, error) {
 	prefix = strings.ToLower(strings.TrimSpace(prefix))
 	if prefix == "" {
-		return -1, errors.New("task ID is required")
+		return -1, ErrTaskIDRequired
 	}
 
-	index := -1
+	foundIndex := -1
 	for i, task := range tasks {
 		if !strings.HasPrefix(task.ID.String(), prefix) {
 			continue
 		}
-		if index != -1 {
-			return -1, errors.New("ambiguous task ID")
+		if foundIndex != -1 {
+			return -1, ErrAmbiguousTaskID
 		}
-		index = i
+		foundIndex = i
 	}
 
-	if index == -1 {
-		return -1, errors.New("task not found")
+	if foundIndex == -1 {
+		return -1, ErrTaskNotFound
 	}
-	return index, nil
+	return foundIndex, nil
+}
+
+// FindTaskID возвращает UUID задачи с единственным совпадением по префиксу.
+func FindTaskID(tasks []Task, prefix string) (uuid.UUID, error) {
+	index, err := FindTaskIndex(tasks, prefix)
+	if err != nil {
+		return uuid.Nil, err
+	}
+	return tasks[index].ID, nil
 }
